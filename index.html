@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuaför Hair Planet — Tarabya, Sarıyer, İstanbul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:#0D0D0D;color:#F2F2F2;font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#0D0D0D}
+::-webkit-scrollbar-thumb{background:#D4A853}
+
+/* ======================== NAV ======================== */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;transition:background 0.4s,border-bottom 0.4s;border-bottom:1px solid transparent}
+nav.scrolled{background:#0D0D0D;border-bottom:1px solid #D4A853}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;color:#D4A853;letter-spacing:2px;cursor:pointer}
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-links a{font-family:'Inter',sans-serif;font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:4px;color:#F2F2F2;position:relative;transition:color 0.3s}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:#D4A853;transition:width 0.3s}
+.nav-links a:hover::after{width:100%}
+.nav-links a:hover{color:#D4A853}
+.nav-cta{font-family:'Inter',sans-serif;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#D4A853;border:1px solid #D4A853;padding:10px 22px;background:transparent;cursor:pointer;transition:background 0.3s,color 0.3s}
+.nav-cta:hover{background:#D4A853;color:#0D0D0D}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:26px;height:2px;background:#D4A853;transition:all 0.3s}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(13,13,13,0.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.mobile-menu.open{display:flex}
+.mobile-menu-close{position:absolute;top:24px;right:28px;font-size:28px;color:#D4A853;cursor:pointer;font-family:'Inter',sans-serif;font-weight:300;line-height:1}
+.mobile-menu a{font-family:'Playfair Display',serif;font-weight:700;font-size:32px;color:#F2F2F2;padding:22px 0;transition:color 0.3s;width:100%;text-align:center}
+.mobile-menu a:hover{color:#D4A853}
+.mobile-divider{width:60px;height:1px;background:#D4A853;opacity:0.5}
+.mobile-menu .mobile-cta-link{margin-top:32px;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#0D0D0D;background:#D4A853;padding:14px 36px;font-weight:600}
+
+/* ======================== HERO ======================== */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:140px 48px 80px}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a0a0a 0%,#1a1204 40%,#0D0D0D 100%);z-index:0}
+.hero-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(212,168,83,0.04) 0%,transparent 60%)}
+.hero-bg::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,#0D0D0D,transparent)}
+.hero-content{position:relative;z-index:2;max-width:640px}
+.gold-line-sm{width:80px;height:1px;background:#D4A853;margin-bottom:20px}
+.hero-location{font-family:'Inter',sans-serif;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:5px;color:#D4A853;margin-bottom:24px}
+.hero-title{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(40px,6vw,80px);line-height:1.05;color:#F2F2F2;margin-bottom:24px}
+.hero-title .gold{color:#D4A853}
+.hero-sub{font-family:'Inter',sans-serif;font-weight:300;font-size:17px;color:#8A8A8A;line-height:1.8;max-width:480px;margin-bottom:32px}
+.hero-rating{display:flex;align-items:center;gap:10px;margin-bottom:40px}
+.stars-gold{color:#D4A853;font-size:18px;letter-spacing:2px}
+.rating-num{font-family:'Inter',sans-serif;font-weight:600;font-size:15px;color:#D4A853}
+.rating-count{font-family:'Inter',sans-serif;font-weight:300;font-size:14px;color:#8A8A8A}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{font-family:'Inter',sans-serif;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#0D0D0D;background:#D4A853;padding:18px 48px;border:1px solid #D4A853;cursor:pointer;transition:all 0.3s;display:inline-block}
+.btn-primary:hover{background:transparent;color:#D4A853}
+.btn-secondary{font-family:'Inter',sans-serif;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#D4A853;background:transparent;border:1px solid #D4A853;padding:18px 36px;cursor:pointer;transition:all 0.3s;display:inline-block}
+.btn-secondary:hover{background:#D4A853;color:#0D0D0D}
+.hero-decor{position:absolute;right:-60px;top:50%;transform:translateY(-50%);z-index:1;pointer-events:none}
+.hero-circle-outer{width:420px;height:420px;border:1px solid rgba(212,168,83,0.2);border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center}
+.hero-circle-inner{width:300px;height:300px;border:1px solid rgba(212,168,83,0.08);border-radius:50%}
+.hero-dot{position:absolute;width:8px;height:8px;background:#D4A853;border-radius:50%;top:20%;right:10%}
+
+/* ======================== ABOUT ======================== */
+#hakkimizda{background:#1A1A1A;padding:0}
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.about-img{background:linear-gradient(160deg,#1a1004 0%,#0d0d0d 50%,#1a1204 100%);position:relative;overflow:hidden;min-height:500px}
+.about-img-inner{position:absolute;inset:0;background:linear-gradient(135deg,#2a1f08 0%,#1a1204 30%,#0a0a0a 100%);display:flex;align-items:flex-end;justify-content:flex-start;padding:32px}
+.about-img-label{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:rgba(212,168,83,0.4);letter-spacing:2px}
+.about-img-decor{position:absolute;top:40px;right:40px;width:120px;height:120px;border:1px solid rgba(212,168,83,0.15);border-radius:50%}
+.about-img-decor2{position:absolute;top:60px;right:60px;width:80px;height:80px;border:1px solid rgba(212,168,83,0.08);border-radius:50%}
+.about-text{padding:80px 64px 80px 72px;display:flex;flex-direction:column;justify-content:center}
+.gold-line-xs{width:40px;height:1px;background:#D4A853;margin-bottom:16px}
+.label-tag{font-family:'Inter',sans-serif;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:5px;color:#D4A853;margin-bottom:20px}
+.section-title{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.5vw,44px);color:#F2F2F2;line-height:1.2;margin-bottom:28px}
+.body-text{font-family:'Inter',sans-serif;font-weight:300;font-size:16px;color:#F2F2F2;line-height:1.9;margin-bottom:48px}
+.stats-row{display:flex;gap:0}
+.stat-item{flex:1;padding:20px 24px;border-left:1px solid rgba(212,168,83,0.2)}
+.stat-item:first-child{padding-left:0;border-left:none}
+.stat-num{font-family:'Playfair Display',serif;font-weight:700;font-size:44px;color:#D4A853;line-height:1}
+.stat-label{font-family:'Inter',sans-serif;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#8A8A8A;margin-top:6px}
+
+/* ======================== SERVICES ======================== */
+#hizmetler{background:#0D0D0D;padding:100px 48px}
+.section-header{text-align:center;margin-bottom:64px}
+.section-header .gold-line-center{width:40px;height:1px;background:#D4A853;margin:0 auto 16px}
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:1100px;margin:0 auto 56px}
+.service-card{background:#1A1A1A;padding:44px 36px;border-left:3px solid #D4A853;position:relative;overflow:hidden;cursor:pointer;transition:all 0.3s}
+.service-card:hover{background:#222222;border-left-width:6px;box-shadow:inset 0 0 40px rgba(212,168,83,0.04)}
+.service-num{position:absolute;top:20px;right:24px;font-family:'Playfair Display',serif;font-size:64px;font-weight:800;color:#D4A853;opacity:0.12;line-height:1;user-select:none}
+.service-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#F2F2F2;margin-bottom:12px;position:relative;z-index:1}
+.service-desc{font-family:'Inter',sans-serif;font-weight:300;font-size:14px;color:#8A8A8A;line-height:1.8;position:relative;z-index:1}
+.services-cta{display:flex;justify-content:center}
+.btn-cta-wide{font-family:'Inter',sans-serif;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:3px;color:#0D0D0D;background:#D4A853;padding:20px 56px;border:1px solid #D4A853;cursor:pointer;transition:all 0.3s;display:inline-block;text-align:center}
+.btn-cta-wide:hover{background:transparent;color:#D4A853}
+
+/* ======================== TESTIMONIALS ======================== */
+#yorumlar{background:#1A1A1A;padding:100px 48px}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:1100px;margin:48px auto 48px}
+.testimonial-card{background:#141414;padding:44px 36px;position:relative;transition:background 0.3s}
+.testimonial-card:hover{background:#1e1e1e}
+.quote-mark{font-family:'Playfair Display',serif;font-size:80px;color:#D4A853;opacity:0.25;line-height:0.8;margin-bottom:20px;display:block}
+.quote-text{font-family:'Inter',sans-serif;font-weight:300;font-style:italic;font-size:15px;color:#F2F2F2;line-height:1.85;margin-bottom:28px}
+.quote-footer{display:flex;align-items:center;gap:10px;border-top:1px solid rgba(212,168,83,0.1);padding-top:20px}
+.quote-stars{color:#D4A853;font-size:13px;letter-spacing:1px}
+.quote-source{font-family:'Inter',sans-serif;font-weight:400;font-size:12px;color:#8A8A8A}
+.reviews-link{text-align:center;margin-top:12px}
+.reviews-link a{font-family:'Inter',sans-serif;font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:3px;color:#D4A853;border-bottom:1px solid transparent;transition:border-color 0.3s;padding-bottom:2px}
+.reviews-link a:hover{border-color:#D4A853}
+
+/* ======================== CONTACT ======================== */
+#iletisim{background:#0D0D0D;padding:100px 48px 0}
+.contact-wrap{display:grid;grid-template-columns:55% 45%;gap:48px;max-width:1100px;margin:48px auto 0;align-items:start}
+.map-frame{width:100%;height:420px;border:2px solid #D4A853;overflow:hidden;flex-shrink:0}
+.map-frame iframe{width:100%;height:100%;border:none;filter:grayscale(30%) contrast(1.1)}
+.contact-details{display:flex;flex-direction:column;gap:36px}
+.contact-item{}
+.contact-label{font-family:'Inter',sans-serif;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:5px;color:#D4A853;margin-bottom:8px}
+.contact-value{font-family:'Playfair Display',serif;font-size:clamp(20px,2.5vw,28px);color:#F2F2F2;line-height:1.2;transition:color 0.3s}
+.contact-value:hover{color:#D4A853}
+.contact-value-sm{font-family:'Inter',sans-serif;font-weight:300;font-size:15px;color:#F2F2F2;line-height:1.7}
+.contact-note{font-family:'Inter',sans-serif;font-size:13px;color:#8A8A8A;margin-top:4px}
+.contact-cta-bar{background:#D4A853;padding:24px 48px;display:flex;align-items:center;justify-content:center;gap:14px;cursor:pointer;margin-top:64px;transition:background 0.3s}
+.contact-cta-bar:hover{background:#E8C97A}
+.contact-cta-bar span{font-family:'Inter',sans-serif;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:3px;color:#0D0D0D}
+.wa-icon{width:22px;height:22px;fill:#0D0D0D}
+
+/* ======================== FOOTER ======================== */
+footer{background:#0A0A0A;padding:60px 48px 30px}
+.footer-top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:center;padding-bottom:32px}
+.footer-brand .logo-text{font-family:'Playfair Display',serif;font-size:22px;color:#D4A853;font-weight:700}
+.footer-brand .sub{font-family:'Inter',sans-serif;font-size:12px;color:#8A8A8A;margin-top:4px;letter-spacing:2px;text-transform:uppercase}
+.footer-nav{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.footer-nav a{font-family:'Inter',sans-serif;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#8A8A8A;transition:color 0.3s}
+.footer-nav a:hover{color:#D4A853}
+.footer-contact{text-align:right}
+.footer-contact a{font-family:'Inter',sans-serif;font-size:14px;color:#F2F2F2;transition:color 0.3s}
+.footer-contact a:hover{color:#D4A853}
+.footer-divider{width:100%;height:1px;background:#D4A853;opacity:0.2;margin-bottom:28px}
+.footer-bottom{text-align:center}
+.footer-bottom p{font-family:'Inter',sans-serif;font-size:12px;color:#8A8A8A;letter-spacing:1px}
+
+/* ======================== WHATSAPP FLOAT ======================== */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(37,211,102,0.35);cursor:pointer;transition:transform 0.3s,box-shadow 0.3s}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 6px 32px rgba(37,211,102,0.5)}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+
+/* ======================== SECTION HEADER SHARED ======================== */
+.section-label{font-family:'Inter',sans-serif;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:5px;color:#D4A853;margin-bottom:16px}
+.section-title-center{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.5vw,44px);color:#F2F2F2;text-align:center;margin-bottom:12px}
+.section-sub-center{font-family:'Inter',sans-serif;font-weight:400;font-size:15px;color:#D4A853;text-align:center}
+
+/* ======================== ANIMATIONS ======================== */
+.fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-in{opacity:0;transition:opacity 0.8s ease}
+.fade-in.visible{opacity:1}
+
+/* ======================== RESPONSIVE ======================== */
+@media(max-width:1024px){
+  nav{padding:18px 28px}
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .hamburger{display:flex}
+  #hero{padding:120px 28px 70px}
+  .hero-decor{display:none}
+  .about-wrap{grid-template-columns:1fr}
+  .about-img{min-height:50vh}
+  .about-text{padding:60px 28px}
+  .stats-row{flex-wrap:wrap}
+  .stat-item{flex:0 0 50%;padding:16px 0}
+  .stat-item:nth-child(2){border-left:1px solid rgba(212,168,83,0.2);padding-left:16px}
+  #hizmetler{padding:80px 28px}
+  .services-grid{grid-template-columns:1fr}
+  #yorumlar{padding:80px 28px}
+  .testimonials-grid{grid-template-columns:1fr}
+  .testimonial-card{border-bottom:1px solid rgba(212,168,83,0.1)}
+  #iletisim{padding:80px 28px 0}
+  .contact-wrap{grid-template-columns:1fr}
+  .map-frame{height:320px}
+  .contact-cta-bar{padding:20px 24px;margin-top:0}
+  footer{padding:50px 28px 24px}
+  .footer-top{grid-template-columns:1fr;gap:28px;text-align:center}
+  .footer-nav{justify-content:center}
+  .footer-contact{text-align:center}
+}
+@media(max-width:600px){
+  .hero-btns{flex-direction:column}
+  .btn-primary,.btn-secondary{text-align:center}
+  .btn-cta-wide{width:100%;padding:18px 24px}
+  .services-grid{gap:3px}
+  .stats-row{flex-direction:column}
+  .stat-item{border-left:none;border-top:1px solid rgba(212,168,83,0.2);padding:16px 0}
+  .stat-item:first-child{border-top:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#hero">HAIR PLANET</a>
+  <div class="nav-links">
+    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#hizmetler">Hizmetler</a>
+    <a href="#yorumlar">Yorumlar</a>
+    <a href="#iletisim">İletişim</a>
+    <a class="nav-cta" href="https://wa.me/902122232938?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" rel="noopener">Randevu Al</a>
+  </div>
+  <div class="hamburger" id="hamburger" aria-label="Menü" role="button" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true">
+  <div class="mobile-menu-close" id="menuClose" role="button" tabindex="0" aria-label="Kapat">✕</div>
+  <a href="#hakkimizda" class="mobile-nav-link">Hakkımızda</a>
+  <div class="mobile-divider"></div>
+  <a href="#hizmetler" class="mobile-nav-link">Hizmetler</a>
+  <div class="mobile-divider"></div>
+  <a href="#yorumlar" class="mobile-nav-link">Yorumlar</a>
+  <div class="mobile-divider"></div>
+  <a href="#iletisim" class="mobile-nav-link">İletişim</a>
+  <a class="mobile-cta-link" href="https://wa.me/902122232938?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" rel="noopener">Randevu Al</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content fade-up">
+    <div class="gold-line-sm"></div>
+    <p class="hero-location">Tarabya · Sarıyer · İstanbul</p>
+    <h1 class="hero-title">Kuaför<br><span class="gold">Hair Planet</span></h1>
+    <p class="hero-sub">Tarabya'nın kalbinde, yıllardır güvenle tercih edilen profesyonel kadın kuaförü. Tarzınızı keşfedin.</p>
+    <div class="hero-rating">
+      <span class="stars-gold">★★★★★</span>
+      <span class="rating-num">4.5/5</span>
+      <span class="rating-count">· 116 Google Yorumu</span>
+    </div>
+    <div class="hero-btns">
+      <a class="btn-primary" href="https://wa.me/902122232938?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" rel="noopener">Randevu Al</a>
+      <a class="btn-secondary" href="#hizmetler">Hizmetlerimiz ↓</a>
+    </div>
+  </div>
+  <div class="hero-decor" aria-hidden="true">
+    <div class="hero-circle-outer">
+      <div class="hero-circle-inner"></div>
+    </div>
+    <div class="hero-dot"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="hakkimizda">
+  <div class="about-wrap">
+    <div class="about-img" aria-hidden="true">
+      <div class="about-img-inner">
+        <div class="about-img-decor"></div>
+        <div class="about-img-decor2"></div>
+        <span class="about-img-label">Hair Planet · Est. Tarabya</span>
+      </div>
+    </div>
+    <div class="about-text fade-up">
+      <div class="gold-line-xs"></div>
+      <p class="label-tag">Hakkımızda</p>
+      <h2 class="section-title">Güzelliğinize Değer Katan<br>Profesyonel Dokunuş</h2>
+      <p class="body-text">Hair Planet olarak uzun yıllardır Tarabya ve Sarıyer bölgesinde kadın kuaförü hizmeti vermenin gururunu yaşıyoruz. Saç kesimi, boyama, bakım ve tüm güzellik hizmetlerinde uzmanlaşmış profesyonel ekibimiz, her müşterimize özel çözümler sunuyor. Can Bey ve ekibinin ustalığı, yurt dışından bile müşterilerimizin bize dönmesini sağlıyor.</p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Yıllık Tecrübe</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">116</div>
+          <div class="stat-label">Google Yorumu</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4.5★</div>
+          <div class="stat-label">Müşteri Puanı</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="hizmetler">
+  <div class="section-header fade-up">
+    <div class="gold-line-center"></div>
+    <p class="section-label" style="text-align:center">Hizmetlerimiz</p>
+    <h2 class="section-title-center">Uzman Eller, Kusursuz Sonuçlar</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <span class="service-num" aria-hidden="true">01</span>
+      <h3 class="service-name">Saç Kesimi</h3>
+      <p class="service-desc">Yüz hatlarınıza ve kişisel tarzınıza özel profesyonel saç kesim hizmeti. Modern ve klasik tekniklerle.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-num" aria-hidden="true">02</span>
+      <h3 class="service-name">Saç Boyama &amp; Renklendirme</h3>
+      <p class="service-desc">Ombre, balayaj, röfle ve tüm renklendirme teknikleri. Sıfır yıpranma garantisi ile hayalinizdeki renge kavuşun.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-num" aria-hidden="true">03</span>
+      <h3 class="service-name">Saç Bakım &amp; Onarım</h3>
+      <p class="service-desc">Keratin bakımı, saç botoksu, nem terapisi. Yıpranmış saçlarınıza hayat veren profesyonel bakım protokolleri.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-num" aria-hidden="true">04</span>
+      <h3 class="service-name">Fön &amp; Saç Tasarımı</h3>
+      <p class="service-desc">Günlük şıklık için fön, özel davetler için profesyonel saç tasarımı ve styling hizmetleri.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-num" aria-hidden="true">05</span>
+      <h3 class="service-name">Gelin Saçı &amp; Makyaj</h3>
+      <p class="service-desc">Hayatınızın en özel gününde rüya gibi bir görünüm. Prova dahil komple gelin paketi.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-num" aria-hidden="true">06</span>
+      <h3 class="service-name">Cilt Bakımı &amp; Güzellik</h3>
+      <p class="service-desc">Profesyonel cilt bakımı, kaş tasarımı ve güzellik uygulamaları ile baştan aşağı yenilenin.</p>
+    </div>
+  </div>
+  <div class="services-cta fade-up">
+    <a class="btn-cta-wide" href="tel:+902122232938">Hemen Randevu Alın → (0212) 223 29 38</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="yorumlar">
+  <div class="section-header fade-up">
+    <div class="gold-line-center"></div>
+    <p class="section-label" style="text-align:center">Müşteri Yorumları</p>
+    <h2 class="section-title-center">Müşterilerimizin Sözleri</h2>
+    <p class="section-sub-center">⭐ 4.5/5 puan · 116 Google değerlendirmesi</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up">
+      <span class="quote-mark" aria-hidden="true">"</span>
+      <p class="quote-text">Yıllardır saçlarımı güvenle teslim ettiğim tek adres. Yurt dışında yaşadığım dönem bile Can Bey bir saç keserdi 1 sene tatile gelene kadar kullanırdım. Sarıya dönmek istedim sıfır yıpranmayla istediğim sonucu aldım.</p>
+      <div class="quote-footer">
+        <span class="quote-stars">★★★★★</span>
+        <span class="quote-source">Google Yorumu</span>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <span class="quote-mark" aria-hidden="true">"</span>
+      <p class="quote-text">Senelerdir ailecek geldiğimiz kuaförümüz. İşini ustalıkla yapan profesyoneller ve güzel kalpli insanlarla dolup taşan sıcacık bir yer. İyi ki varsın Hair Planet, seni çok seviyoruz!</p>
+      <div class="quote-footer">
+        <span class="quote-stars">★★★★★</span>
+        <span class="quote-source">Google Yorumu</span>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <span class="quote-mark" aria-hidden="true">"</span>
+      <p class="quote-text">Yıllardır vazgeçilmezim olan yer. Tek hizmetle başlayıp, diğerleriyle sıra sıra devam ediyorum. Sundukları hizmetler zaten bölgenin değerini artırıyor resmen.</p>
+      <div class="quote-footer">
+        <span class="quote-stars">★★★★★</span>
+        <span class="quote-source">Google Yorumu</span>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-link fade-up">
+    <a href="https://www.google.com/maps/search/Kuaför+Hair+Planet+Tarabya" target="_blank" rel="noopener">Google'da Tüm Yorumları Okuyun →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="iletisim">
+  <div class="section-header fade-up" style="max-width:1100px;margin:0 auto;padding-bottom:0">
+    <div class="gold-line-center"></div>
+    <p class="section-label" style="text-align:center">İletişim</p>
+    <h2 class="section-title-center">Ziyaret Edin</h2>
+  </div>
+  <div class="contact-wrap">
+    <div class="map-frame fade-in">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3005.4726456830583!2d29.059!3d41.175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab50d97c8a5c1%3A0xb7b8a2a8c95a5c9d!2sTarabya%2C%20Sar%C4%B1yer%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1699000000000!5m2!1str!2str"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Kuaför Hair Planet Konum Haritası">
+      </iframe>
+    </div>
+    <div class="contact-details fade-up">
+      <div class="contact-item">
+        <div class="contact-label">Telefon</div>
+        <a class="contact-value" href="tel:+902122232938">(0212) 223 29 38</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">WhatsApp</div>
+        <a class="contact-value" href="https://wa.me/902122232938?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" rel="noopener">(0212) 223 29 38</a>
+        <div class="contact-note">Hızlı randevu için mesaj gönderin</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Adres</div>
+        <div class="contact-value-sm">Tarabya, Tarabya Bayırı Cad. / Han Çayırı Yolu Sok. Adalet Sitesi 1. Blok 64-1 D:1, 34457 Sarıyer/İstanbul</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Çalışma Saatleri</div>
+        <div class="contact-value-sm">Pazartesi – Cumartesi: 09:00 – 20:00</div>
+        <div class="contact-value-sm">Pazar: Kapalı</div>
+      </div>
+    </div>
+  </div>
+  <a class="contact-cta-bar" href="https://wa.me/902122232938?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" rel="noopener">
+    <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span>WhatsApp ile Randevu Alın</span>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-text">HAIR PLANET</div>
+      <div class="sub">Tarabya · Sarıyer · İstanbul</div>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigasyon">
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#yorumlar">Yorumlar</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="tel:+902122232938">(0212) 223 29 38</a>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <p>© 2024 Kuaför Hair Planet · Tüm hakları saklıdır · Tarabya, Sarıyer, İstanbul</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/902122232938?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişim">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// NAV SCROLL
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+}, { passive: true });
+
+// MOBILE MENU
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const menuClose = document.getElementById('menuClose');
+
+function openMenu() {
+  mobileMenu.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+hamburger.addEventListener('click', openMenu);
+hamburger.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openMenu(); });
+menuClose.addEventListener('click', closeMenu);
+menuClose.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') closeMenu(); });
+
+document.querySelectorAll('.mobile-nav-link').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+// INTERSECTION OBSERVER — FADE ANIMATIONS
+const fadeEls = document.querySelectorAll('.fade-up, .fade-in');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const delay = el.dataset.delay || 0;
+      setTimeout(() => {
+        el.classList.add('visible');
+      }, delay);
+      observer.unobserve(el);
+    }
+  });
+}, { threshold: 0.12 });
+
+// Stagger service cards and testimonials
+document.querySelectorAll('.service-card').forEach((el, i) => {
+  el.dataset.delay = i * 80;
+});
+document.querySelectorAll('.testimonial-card').forEach((el, i) => {
+  el.dataset.delay = i * 120;
+});
+
+fadeEls.forEach(el => observer.observe(el));
+
+// SMOOTH SCROLL for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+// HERO initial animation
+window.addEventListener('load', () => {
+  const heroContent = document.querySelector('#hero .fade-up');
+  if (heroContent) {
+    setTimeout(() => heroContent.classList.add('visible'), 200);
+  }
+});
+</script>
+</body>
+</html>
